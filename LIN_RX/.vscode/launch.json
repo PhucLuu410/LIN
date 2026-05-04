@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug STM32",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/firmware.elf",
+            "request": "launch",
+            "type": "cortex-debug",
+            "servertype": "openocd",
+            "interface": "swd",
+            "device": "STM32F103C8",
+            "svdFile": "${workspaceFolder}/SYSTEM/Debug/STM32F103.svd",
+            "preLaunchTask": "build 2.0",
+            "postDebugTask": "kill openocd",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 10
+            },
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f1x.cfg"
+            ],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Renode Debug STM32",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/firmware.elf",
+            "miDebuggerServerAddress": "localhost:3333",
+            "miDebuggerPath": "arm-none-eabi-gdb",
+            "MIMode": "gdb",
+            "targetArchitecture": "arm",
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": true,
+        }
+    ]
+}
